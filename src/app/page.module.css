@@ -123,3 +123,510 @@
     transition: none;
   }
 }
+
+/* Catálogo de experiências */
+
+.catalog {
+  width: 100%;
+  max-width: 1100px;
+  margin: 60px auto 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+}
+
+@media (max-width: 640px) {
+  .catalog {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-top: 40px;
+  }
+
+  .experiences {
+    padding: 60px 20px;
+  }
+}
+
+.experiences .sectionSubtitle {
+  margin: 12px auto 0;
+  font-family: var(--incanto-font-marca);
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  font-style: italic;
+  color: var(--incanto-ouro);
+  line-height: 1.6;
+}
+
+/* Ambientação artística do catálogo */
+
+.experiences {
+  background:
+    radial-gradient(
+      ellipse at 15% 5%,
+      rgba(185, 120, 40, 0.10),
+      transparent 30%
+    ),
+    radial-gradient(
+      ellipse at 85% 45%,
+      rgba(150, 95, 35, 0.07),
+      transparent 35%
+    ),
+    radial-gradient(
+      ellipse at 50% 95%,
+      rgba(185, 120, 40, 0.08),
+      transparent 35%
+    ),
+    var(--incanto-negro);
+}
+
+/* Ornamento principal */
+
+.sectionOrnament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 20px;
+  color: var(--incanto-champanhe);
+}
+
+.sectionOrnament span {
+  width: clamp(40px, 12vw, 100px);
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--incanto-ouro),
+    transparent
+  );
+}
+
+.sectionOrnament b {
+  font-family: Georgia, serif;
+  font-size: 2rem;
+  font-weight: 400;
+}
+
+/* Título artístico */
+
+.experiences h2 {
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--incanto-champanhe);
+
+  text-shadow:
+    0 0 30px rgba(215, 185, 129, 0.15);
+}
+
+/* Subtítulo */
+
+.experiences .sectionSubtitle {
+  margin-top: 8px;
+  font-size: clamp(1.1rem, 3vw, 1.6rem);
+  color: var(--incanto-champanhe);
+}
+
+/* Introdução comercial */
+
+.experiences > p:not(.sectionSubtitle) {
+  max-width: 800px;
+  margin: 24px auto 0;
+  font-family: var(--incanto-font-marca);
+  font-size: clamp(1rem, 2.5vw, 1.3rem);
+  line-height: 1.7;
+}
+
+/* Seção premium — Creazione d’Autore */
+
+.authorSection {
+  padding: 100px 24px;
+  background:
+    radial-gradient(
+      ellipse at 20% 20%,
+      rgba(185, 120, 40, 0.08),
+      transparent 30%
+    ),
+    radial-gradient(
+      ellipse at 80% 75%,
+      rgba(150, 95, 35, 0.08),
+      transparent 35%
+    ),
+    linear-gradient(
+      180deg,
+      #120f0c 0%,
+      #19140f 100%
+    );
+  border-top: 1px solid var(--incanto-sepia);
+}
+
+.authorInner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 40px;
+  align-items: stretch;
+}
+
+.authorVisual,
+.authorContent {
+  border: 1px solid rgba(185, 154, 97, 0.45);
+  border-radius: 14px;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(38, 26, 16, 0.94),
+      rgba(18, 15, 12, 0.98)
+    );
+  box-shadow:
+    0 10px 40px rgba(0, 0, 0, 0.32),
+    inset 0 0 0 1px rgba(255, 218, 150, 0.03);
+}
+
+.authorVisual {
+  min-height: 580px;
+  padding: 42px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.authorVisual::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(22, 20, 16, 0.08) 0%,
+      rgba(22, 20, 16, 0.35) 30%,
+      rgba(22, 20, 16, 0.85) 65%,
+      #161410 100%
+    ),
+    url("/images/creazione-autore.webp");
+
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+
+  pointer-events: none;
+}
+
+.authorVisualOrnament {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 20px;
+  color: var(--incanto-champanhe);
+}
+
+.authorVisualOrnament span {
+  width: clamp(40px, 10vw, 90px);
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--incanto-ouro),
+    transparent
+  );
+}
+
+.authorVisualOrnament b {
+  font-family: Georgia, serif;
+  font-size: 1.9rem;
+  font-weight: 400;
+}
+
+.authorVisual h2 {
+  position: relative;
+  z-index: 1;
+  font-size: clamp(2.1rem, 5vw, 3.7rem);
+  font-style: italic;
+  color: var(--incanto-champanhe);
+  text-shadow: 0 0 28px rgba(215, 185, 129, 0.15);
+}
+
+.authorSubtitle {
+  position: relative;
+  z-index: 1;
+  margin-top: 10px;
+  color: var(--incanto-ouro);
+  font-family: var(--incanto-font-marca);
+  font-size: clamp(1rem, 2.4vw, 1.35rem);
+  font-style: italic;
+}
+
+.authorTagline {
+  position: relative;
+  z-index: 1;
+  max-width: 500px;
+  margin: 28px auto 0;
+  color: var(--incanto-marfim);
+  font-family: var(--incanto-font-marca);
+  font-size: clamp(1.2rem, 2.8vw, 1.7rem);
+  line-height: 1.6;
+}
+
+.authorContent {
+  padding: 40px 34px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.authorContent p {
+  color: var(--incanto-marfim);
+  font-family: var(--incanto-font-marca);
+  font-size: 1.08rem;
+  line-height: 1.8;
+}
+
+.authorContent p + p {
+  margin-top: 18px;
+}
+
+.authorList {
+  margin: 28px 0 0;
+  padding-left: 18px;
+  color: var(--incanto-marfim);
+  display: grid;
+  gap: 12px;
+}
+
+.authorList li {
+  font-family: var(--incanto-font-marca);
+  line-height: 1.7;
+}
+
+.authorButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  margin-top: 30px;
+  padding: 15px 24px;
+  border: 1px solid var(--incanto-ouro);
+  border-radius: 6px;
+  color: var(--incanto-champanhe);
+  background: rgba(185, 154, 97, 0.05);
+  font-size: 0.95rem;
+  letter-spacing: 0.6px;
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease,
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.authorButton:hover {
+  background: var(--incanto-ouro);
+  color: var(--incanto-negro);
+  transform: translateY(-2px);
+  box-shadow: 0 0 24px rgba(185, 154, 97, 0.16);
+}
+
+.authorSignature {
+  margin-top: 34px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(185, 154, 97, 0.2);
+}
+
+.authorSignature p {
+  color: var(--incanto-champanhe);
+  font-size: 1.15rem;
+  font-style: italic;
+}
+
+.authorSignature span {
+  display: block;
+  margin-top: 8px;
+  color: var(--incanto-marfim);
+  font-size: 0.98rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .authorInner {
+    grid-template-columns: 1fr;
+  }
+
+  .authorVisual {
+    min-height: 360px;
+  }
+}
+
+@media (max-width: 640px) {
+  .authorSection {
+    padding: 70px 20px;
+  }
+
+  .authorVisual,
+  .authorContent {
+    padding: 28px 22px;
+  }
+
+  .authorButton {
+    width: 100%;
+    align-self: stretch;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .authorButton {
+    transition: none;
+  }
+
+  .authorButton:hover {
+    transform: none;
+  }
+}
+
+.authorVisual h2 {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  text-shadow: 0 3px 20px rgba(0, 0, 0, 0.9);
+}
+
+.authorTagline {
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+}
+
+.authorVisual {
+  padding-bottom: 48px;
+}
+
+@media (max-width: 640px) {
+  .authorVisual {
+    min-height: 480px;
+    padding-bottom: 32px;
+  }
+}
+
+/* La tua storia — Contato */
+
+.contactSection {
+  padding: 110px 24px;
+  text-align: center;
+  border-top: 1px solid var(--incanto-sepia);
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(185, 154, 97, 0.09),
+      transparent 65%
+    ),
+    var(--incanto-negro);
+}
+
+.contactInner {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.contactInner h2 {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-style: italic;
+  color: var(--incanto-champanhe);
+  text-shadow: 0 0 30px rgba(215, 185, 129, 0.15);
+}
+
+.contactSubtitle {
+  margin-top: 8px;
+  font-family: var(--incanto-font-marca);
+  font-size: 1.4rem;
+  font-style: italic;
+  color: var(--incanto-ouro);
+}
+
+.contactInner h3 {
+  max-width: 650px;
+  margin: 40px auto 0;
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  line-height: 1.5;
+  color: var(--incanto-marfim);
+}
+
+.contactText {
+  max-width: 620px;
+  margin: 24px auto 0;
+  font-family: var(--incanto-font-marca);
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
+  line-height: 1.8;
+  color: var(--incanto-marfim);
+}
+
+.contactButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 36px;
+  padding: 17px 32px;
+
+  border: 1px solid var(--incanto-ouro);
+  border-radius: 5px;
+  background: rgba(185, 154, 97, 0.06);
+  color: var(--incanto-champanhe);
+
+  font-size: 1rem;
+  letter-spacing: 0.7px;
+
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease,
+    box-shadow 0.4s ease,
+    transform 0.4s ease;
+}
+
+.contactButton:hover {
+  background: var(--incanto-ouro);
+  color: var(--incanto-negro);
+  transform: translateY(-3px);
+  box-shadow: 0 0 30px rgba(185, 154, 97, 0.2);
+}
+
+.contactSignature {
+  margin-top: 50px;
+}
+
+.contactSignature p {
+  font-family: var(--incanto-font-marca);
+  font-size: clamp(1.1rem, 3vw, 1.4rem);
+  font-style: italic;
+  color: var(--incanto-champanhe);
+  line-height: 1.6;
+}
+
+.contactSignature span {
+  display: block;
+  margin-top: 10px;
+  font-size: 0.95rem;
+  color: var(--incanto-marfim);
+}
+
+@media (max-width: 640px) {
+  .contactSection {
+    padding: 70px 20px;
+  }
+
+  .contactButton {
+    width: 100%;
+    max-width: 320px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contactButton {
+    transition: none;
+  }
+
+  .contactButton:hover {
+    transform: none;
+  }
+}

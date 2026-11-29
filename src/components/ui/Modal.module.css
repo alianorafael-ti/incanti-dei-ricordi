@@ -1,0 +1,129 @@
+.dialog {
+  position: fixed;
+  inset: 0;
+  width: min(820px, calc(100% - 40px));
+  max-height: 88dvh;
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+
+  color: var(--incanto-marfim);
+  background: transparent;
+  border: none;
+  border-radius: 12px;
+}
+
+.dialog::backdrop {
+  background: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(6px);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  max-height: 88dvh;
+
+  background:
+    radial-gradient(
+      ellipse at top left,
+      rgba(185, 154, 97, 0.09),
+      transparent 55%
+    ),
+    linear-gradient(145deg, #241b12, #15110d);
+
+  border: 1px solid var(--incanto-ouro);
+  border-radius: 12px;
+  overflow: hidden;
+
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.5),
+    inset 0 0 40px rgba(185, 154, 97, 0.03);
+}
+
+/* Cabeçalho */
+
+.header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  padding: 24px 32px;
+
+  border-bottom: 1px solid
+    rgba(185, 154, 97, 0.25);
+}
+
+.header h2 {
+  color: var(--incanto-champanhe);
+  font-size: clamp(1.6rem, 4vw, 2.5rem);
+  font-style: italic;
+}
+
+/* Botão de fechamento */
+
+.closeButton {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+
+  border: 1px solid
+    rgba(185, 154, 97, 0.3);
+  border-radius: 50%;
+
+  background: transparent;
+  color: var(--incanto-champanhe);
+
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.closeButton:hover {
+  background: var(--incanto-ouro);
+  color: var(--incanto-negro);
+}
+
+/* Área de leitura */
+
+.content {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 36px 44px;
+
+  scrollbar-width: thin;
+  scrollbar-color:
+    var(--incanto-ouro)
+    var(--incanto-negro);
+}
+
+@media (max-width: 640px) {
+  .dialog {
+    width: calc(100% - 24px);
+    max-height: 92dvh;
+  }
+
+  .panel {
+    max-height: 92dvh;
+  }
+
+  .header {
+    padding: 18px 20px;
+  }
+
+  .content {
+    padding: 26px 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .closeButton {
+    transition: none;
+  }
+}

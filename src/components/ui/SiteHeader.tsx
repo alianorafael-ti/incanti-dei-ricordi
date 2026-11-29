@@ -48,6 +48,25 @@ export default function SiteHeader() {
           >
             Nossas experiências
           </a>
+          <a
+  href="#creazione-autore"
+  onClick={() => setIsOpen(false)}
+>
+  Criação autoral
+</a>
+<a
+  href="#nossa-historia"
+  onClick={() => setIsOpen(false)}
+>
+  Nossa história
+</a>
+
+<a
+  href="#contato"
+  onClick={() => setIsOpen(false)}
+>
+  Contato
+</a>
         </nav>
       </div>
     </header>
