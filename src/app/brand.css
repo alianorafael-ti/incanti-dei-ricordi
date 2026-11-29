@@ -1,0 +1,30 @@
+/* Incanto dei Ricordi — by Click Simples | Identidade visual 1.0 */
+:root {
+  --incanto-negro: #161410;
+  --incanto-ouro: #B99A61;
+  --incanto-champanhe: #D7B981;
+  --incanto-marfim: #EEE3CF;
+  --incanto-sepia: #594137;
+  --incanto-font-marca: Georgia, serif;
+  --incanto-font-texto: system-ui, Arial, sans-serif;
+}
+.incanto-brand {
+  background-color: var(--incanto-negro);
+  color: var(--incanto-marfim);
+  font-family: var(--incanto-font-texto);
+  text-align: center;
+}
+.incanto-brand__logo {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  margin-inline: auto;
+}
+.incanto-brand__slogan {
+  color: var(--incanto-champanhe);
+  font-style: italic;
+}
+.incanto-brand__traducao {
+  color: var(--incanto-marfim);
+}

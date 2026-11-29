@@ -1,69 +1,88 @@
 import Image from "next/image";
+import { ChevronDown } from "lucide-react";
+import CinematicOpening from "@/components/cinema/CinematicOpening";
 import styles from "./page.module.css";
+import SiteHeader from "@/components/ui/SiteHeader";
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <>
+      <SiteHeader />
+      <main>
+      <section className={styles.home}>
+        <div className={styles.presentation}>
+
+          <CinematicOpening
+            className={styles.reveal}
+            duration={1.5}
+            delay={0.5}
           >
             <Image
+              src="/brand/logo.svg"
+              alt="Incanto dei Ricordi by Click Simples"
+              width={340}
+              height={110}
               className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+              priority
             />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+          </CinematicOpening>
+
+          <CinematicOpening
+            className={styles.reveal}
+            duration={1}
+            delay={2}
           >
-            Documentation
-          </a>
+            <p className={styles.slogan} lang="it">
+              La magia di rivivere momenti speciali.
+            </p>
+          </CinematicOpening>
+
+          <CinematicOpening
+            className={styles.reveal}
+            duration={0.8}
+            delay={3}
+          >
+            <p className={styles.translation}>
+              A magia de reviver momentos especiais.
+            </p>
+          </CinematicOpening>
+
+          <CinematicOpening
+            className={styles.reveal}
+            duration={1}
+            delay={4}
+          >
+            <a
+              href="#experiencias"
+              className={styles.discover}
+            >
+              Descubra nossas experiências
+            </a>
+
+            <ChevronDown
+              className={styles.arrow}
+              size={24}
+              aria-hidden="true"
+            />
+          </CinematicOpening>
+
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section
+        id="experiencias"
+        className={styles.experiences}
+      >
+        <h2>
+          Sentimentos que merecem permanecer
+        </h2>
+
+        <p>
+          Transformamos suas histórias em experiências
+          digitais inesquecíveis.
+        </p>
+      </section>
+          </main>
+    </>
   );
 }

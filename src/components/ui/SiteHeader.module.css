@@ -1,0 +1,77 @@
+.header {
+  position: relative;
+  width: 100%;
+  background: var(--incanto-negro);
+  border-bottom: 1px solid var(--incanto-sepia);
+  z-index: 100;
+}
+
+.container {
+  position: relative;
+  max-width: 1280px;
+  height: 72px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  font-family: var(--incanto-font-marca);
+  font-size: clamp(1rem, 3vw, 1.35rem);
+  color: var(--incanto-champanhe);
+}
+
+.menuButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border: none;
+  color: var(--incanto-ouro);
+  transition: color 0.3s ease;
+}
+
+.menuButton:hover {
+  color: var(--incanto-marfim);
+}
+
+.navigation {
+  position: absolute;
+  top: 72px;
+  right: 24px;
+  width: min(280px, calc(100vw - 48px));
+  padding: 12px;
+  background: var(--incanto-negro);
+  border: 1px solid var(--incanto-sepia);
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.navigation[hidden] {
+  display: none;
+}
+
+.navigation a {
+  padding: 14px 16px;
+  color: var(--incanto-marfim);
+  font-size: 0.95rem;
+  transition: background-color 0.3s ease;
+}
+
+.navigation a:hover {
+  background-color: rgba(185, 154, 97, 0.1);
+  color: var(--incanto-champanhe);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menuButton,
+  .navigation a {
+    transition: none;
+  }
+}

@@ -1,0 +1,33 @@
+INCANTO DEI RICORDI — by Click Simples
+Identidade visual 1.0 | 29/11/2026
+
+Slogan: La magia di rivivere momenti speciali.
+Tradução: A magia de reviver momentos especiais.
+
+ARQUIVOS
+logo.svg — matriz vetorial com texto editável e fundo transparente.
+logo.png — logotipo transparente, 2040 × 660 px, para fundos escuros.
+logo-dark.png — mesmo logotipo sobre fundo #161410, 2040 × 660 px.
+favicon.svg — ornamento da marca em formato quadrado.
+brand.css — variáveis da paleta e classes opcionais de apresentação.
+apresentacao.svg / apresentacao.png — composição completa com os dois slogans.
+
+PALETA
+Negro clássico: #161410
+Ouro antigo: #B99A61
+Champanhe: #D7B981
+Marfim: #EEE3CF
+Sépia: #594137
+
+TIPOGRAFIA
+Marca: Georgia, serif.
+Textos e assinatura: system-ui, Arial, sans-serif.
+A fonte Georgia não está instalada no ambiente de exportação: as versões PNG
+utilizam a fonte serifada substituta do sistema (Noto Serif). Os SVG mantêm
+Georgia como primeira opção e podem ser reexportados com ela instalada.
+Não são incluídos arquivos de fontes.
+
+USO
+O logo transparente foi concebido para fundos escuros; em fundos claros, use
+a versão com fundo escuro para preservar o contraste e as cores aprovadas.
+A consulta oficial de disponibilidade da marca no INPI permanece pendente.
