@@ -258,8 +258,29 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  isolation: isolate;
+}
+
+.photoFrame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
   background: url("/images/templates/il-libro-dei-ricordi/moldura.webp")
     center / contain no-repeat;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.photoWindow {
+  position: absolute;
+  inset: 12%;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.chapterPhoto {
+  object-fit: cover;
+  object-position: center;
 }
 
 .photoPlaceholder {

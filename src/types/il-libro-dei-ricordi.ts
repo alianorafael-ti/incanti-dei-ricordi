@@ -16,7 +16,7 @@ export interface RicordiChapter {
   title: string;
   subtitle?: string;
   paragraphs: string[];
-  photos?: RicordiPhoto[];
+  photo?: RicordiPhoto;
 }
 
 export interface RicordiExperience {

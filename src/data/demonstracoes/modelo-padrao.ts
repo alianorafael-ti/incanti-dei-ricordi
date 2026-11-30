@@ -17,7 +17,11 @@ export const modeloPadrao: RicordiExperience = {
         "Aqui começa a sua história.",
         "Personalize este espaço com suas próprias palavras.",
       ],
-      photos: [],
+     photo: {
+  src: "/images/demonstracoes/modelo-padrao/foto-teste.webp",
+  alt: "Ilustração de uma paisagem do sul da França",
+  caption: "Toda grande história começa com uma lembrança.",
+},
     },
     {
       id: "capitulo-2",
@@ -25,7 +29,11 @@ export const modeloPadrao: RicordiExperience = {
       paragraphs: [
         "Um espaço dedicado aos momentos que marcaram sua história.",
       ],
-      photos: [],
+      photo: {
+  src: "/images/demonstracoes/modelo-padrao/foto-teste-02.webp",
+  alt: "Paisagem de Monument Valley",
+  caption: "Cada caminho guarda uma história.",
+},
     },
     {
       id: "capitulo-3",
@@ -33,7 +41,11 @@ export const modeloPadrao: RicordiExperience = {
       paragraphs: [
         "Eternize suas lembranças com fotografias e mensagens especiais.",
       ],
-      photos: [],
+     photo: {
+  src: "/images/demonstracoes/modelo-padrao/foto-teste-03.webp",
+  alt: "Paisagem de nuvens",
+  caption: "Existem momentos que o tempo não apaga.",
+},
     },
     {
       id: "capitulo-4",
@@ -41,7 +53,7 @@ export const modeloPadrao: RicordiExperience = {
       paragraphs: [
         "Compartilhe seus sonhos, sentimentos e expectativas para o futuro.",
       ],
-      photos: [],
+      
     },
     {
       id: "mensagem-final",
@@ -49,7 +61,7 @@ export const modeloPadrao: RicordiExperience = {
       paragraphs: [
         "Reserve este espaço para sua mensagem final.",
       ],
-      photos: [],
+    
     },
   ],
 };
