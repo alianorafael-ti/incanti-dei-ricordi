@@ -385,3 +385,81 @@
     transition: none;
   }
 }
+
+/* Folha tridimensional */
+
+.turningPage {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  transform-style: preserve-3d;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* Direção da virada */
+
+.turningPage[data-direction="forward"] {
+  left: 50%;
+  transform-origin: left center;
+}
+
+.turningPage[data-direction="backward"] {
+  left: 0;
+  transform-origin: right center;
+}
+
+/* Faces da folha */
+
+.pageFace {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background-image: url("/images/templates/il-libro-dei-ricordi/livro-aberto.webp");
+  background-size: 200% 100%;
+  background-repeat: no-repeat;
+  color: var(--incanto-sepia);
+  font-family: var(--incanto-font-marca);
+}
+
+.pageFront {
+  transform: rotateY(0deg);
+}
+
+.pageBack {
+  transform: rotateY(180deg);
+}
+
+/* Textura da página esquerda */
+
+.paperLeft {
+  background-position: left center;
+  clip-path: inset(5% 0 5% 17%);
+}
+
+/* Textura da página direita */
+
+.paperRight {
+  background-position: right center;
+  clip-path: inset(5% 17% 5% 0);
+}
+
+/* Posicionamento do conteúdo nas faces */
+
+.paperLeft > .leftPage {
+  position: absolute;
+  top: 13%;
+  bottom: 13%;
+  left: 18%;
+  right: 9.84%;
+}
+
+.paperRight > .rightPage {
+  position: absolute;
+  top: 13%;
+  bottom: 13%;
+  left: 9.84%;
+  right: 18%;
+}

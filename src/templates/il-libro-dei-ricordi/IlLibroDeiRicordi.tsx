@@ -2,26 +2,152 @@
 
 import { useState } from "react";
 import Image from "next/image";
-
+import styles from "./IlLibroDeiRicordi.module.css";
 import {
-  AnimatePresence,
   motion,
   useReducedMotion,
 } from "motion/react";
-
 import {
   ChevronLeft,
   ChevronRight,
   BookOpen,
 } from "lucide-react";
-
-import type { RicordiExperience } from "@/types/il-libro-dei-ricordi";
-import styles from "./IlLibroDeiRicordi.module.css";
+import type {
+  RicordiExperience,
+  RicordiChapter,
+} from "@/types/il-libro-dei-ricordi";
 
 type BookState = "closed" | "opening" | "open" | "closing";
 
 interface IlLibroDeiRicordiProps {
   experience: RicordiExperience;
+}
+
+function LeftPage({ chapter }: { chapter: RicordiChapter }) {
+  return (
+    <article className={styles.leftPage}>
+      <h2 className={styles.chapterTitle}>
+        {chapter.title}
+      </h2>
+
+      {chapter.subtitle && (
+        <h3 className={styles.chapterSubtitle}>
+          {chapter.subtitle}
+        </h3>
+      )}
+
+      <div className={styles.ornamentalLine} />
+
+      <div className={styles.chapterText}>
+        {chapter.paragraphs.map((paragraph, index) => (
+          <p key={index}>{paragraph}</p>
+        ))}
+      </div>
+    </article>
+  );
+}
+
+function RightPage({ chapter }: { chapter: RicordiChapter }) {
+  const photo = chapter.photo;
+
+  return (
+    <div className={styles.rightPage}>
+      <div className={styles.photoFrame}>
+        {photo ? (
+          <div className={styles.photoWindow}>
+            <Image
+              src={photo.src}
+              alt={photo.alt}
+              fill
+              sizes="(max-width: 600px) 40vw, 400px"
+              className={styles.chapterPhoto}
+            />
+          </div>
+        ) : (
+          <span className={styles.photoPlaceholder}>
+            Sua fotografia aqui
+          </span>
+        )}
+      </div>
+
+      {photo ? (
+        photo.caption && (
+          <p className={styles.photoCaption}>
+            {photo.caption}
+          </p>
+        )
+      ) : (
+        <p className={styles.photoCaption}>
+          Uma lembrança especial
+        </p>
+      )}
+    </div>
+  );
+}
+
+type PageTurnDirection = "forward" | "backward";
+interface PageTurn {
+  direction: PageTurnDirection;
+  targetIndex: number;
+}
+
+interface TurningPageProps {
+  currentChapter: RicordiChapter;
+  targetChapter: RicordiChapter;
+  direction: PageTurnDirection;
+  onComplete: () => void;
+}
+
+function TurningPage({
+  currentChapter,
+  targetChapter,
+  direction,
+  onComplete,
+}: TurningPageProps) {
+  const isForward = direction === "forward";
+
+  return (
+    <motion.div
+      className={styles.turningPage}
+      data-direction={direction}
+      initial={{ rotateY: 0 }}
+      animate={{
+        rotateY: isForward ? -180 : 180,
+      }}
+      transition={{
+        duration: 1.2,
+        ease: "easeInOut",
+      }}
+      onAnimationComplete={onComplete}
+      aria-hidden="true"
+    >
+      {/* Frente da folha */}
+      <div
+        className={`${styles.pageFace} ${styles.pageFront} ${
+          isForward ? styles.paperRight : styles.paperLeft
+        }`}
+      >
+        {isForward ? (
+          <RightPage chapter={currentChapter} />
+        ) : (
+          <LeftPage chapter={currentChapter} />
+        )}
+      </div>
+
+      {/* Verso da folha */}
+      <div
+        className={`${styles.pageFace} ${styles.pageBack} ${
+          isForward ? styles.paperLeft : styles.paperRight
+        }`}
+      >
+        {isForward ? (
+          <LeftPage chapter={targetChapter} />
+        ) : (
+          <RightPage chapter={targetChapter} />
+        )}
+      </div>
+    </motion.div>
+  );
 }
 
 export default function IlLibroDeiRicordi({
@@ -32,27 +158,60 @@ export default function IlLibroDeiRicordi({
 
   const [chapterIndex, setChapterIndex] = useState(0);
 
+  const [pageTurn, setPageTurn] =
+  useState<PageTurn | null>(null);
+
   const reduceMotion = useReducedMotion();
 
   const { cover } = experience;
   const totalChapters = experience.chapters.length;
   const chapter = experience.chapters[chapterIndex];
-  const photo = chapter?.photo;
+
+  const targetChapter = pageTurn
+  ? experience.chapters[pageTurn.targetIndex]
+  : undefined;
+  
 
   const isExpanded =
     bookState === "opening" || bookState === "open";
 
-  function nextChapter() {
-    setChapterIndex((current) =>
-      Math.min(current + 1, totalChapters - 1)
-    );
+ function startPageTurn(direction: PageTurnDirection) {
+  if (pageTurn || bookState !== "open") return;
+
+  const targetIndex =
+    direction === "forward"
+      ? chapterIndex + 1
+      : chapterIndex - 1;
+
+  if (targetIndex < 0 || targetIndex >= totalChapters) {
+    return;
   }
 
-  function previousChapter() {
-    setChapterIndex((current) =>
-      Math.max(current - 1, 0)
-    );
+  if (reduceMotion) {
+    setChapterIndex(targetIndex);
+    return;
   }
+
+  setPageTurn({
+    direction,
+    targetIndex,
+  });
+}
+
+function nextChapter() {
+  startPageTurn("forward");
+}
+
+function previousChapter() {
+  startPageTurn("backward");
+}
+
+function finishPageTurn() {
+  if (!pageTurn) return;
+
+  setChapterIndex(pageTurn.targetIndex);
+  setPageTurn(null);
+}
 
   function openBook() {
     if (bookState !== "closed") return;
@@ -93,83 +252,39 @@ export default function IlLibroDeiRicordi({
           aria-hidden="true"
         />
 
+        
         {/* Conteúdo das páginas */}
-        {bookState === "open" && (
-          <AnimatePresence mode="wait">
-            {chapter && (
-              <motion.div
-                key={chapter.id}
-                className={styles.chapterSpread}
-                initial={{
-                  opacity: reduceMotion ? 1 : 0,
-                }}
-                animate={{ opacity: 1 }}
-                exit={{
-                  opacity: reduceMotion ? 1 : 0,
-                }}
-                transition={{
-                  duration: reduceMotion ? 0 : 0.3,
-                }}
-              >
-                {/* Página esquerda */}
-                <article className={styles.leftPage}>
-                  <h2 className={styles.chapterTitle}>
-                    {chapter.title}
-                  </h2>
+{bookState === "open" && chapter && (
+  <>
+    <div className={styles.chapterSpread}>
+      <LeftPage
+        chapter={
+          pageTurn?.direction === "backward" && targetChapter
+            ? targetChapter
+            : chapter
+        }
+      />
 
-                  {chapter.subtitle && (
-                    <h3 className={styles.chapterSubtitle}>
-                      {chapter.subtitle}
-                    </h3>
-                  )}
+      <RightPage
+        chapter={
+          pageTurn?.direction === "forward" && targetChapter
+            ? targetChapter
+            : chapter
+        }
+      />
+    </div>
 
-                  <div className={styles.ornamentalLine} />
-
-                  <div className={styles.chapterText}>
-                    {chapter.paragraphs.map(
-                      (paragraph, index) => (
-                        <p key={index}>{paragraph}</p>
-                      )
-                    )}
-                  </div>
-                </article>
-
-                {/* Página direita */}
-                <div className={styles.rightPage}>
-                  <div className={styles.photoFrame}>
-                    {photo ? (
-                      <div className={styles.photoWindow}>
-                        <Image
-                          src={photo.src}
-                          alt={photo.alt}
-                          fill
-                          sizes="(max-width: 600px) 40vw, 400px"
-                          className={styles.chapterPhoto}
-                        />
-                      </div>
-                    ) : (
-                      <span className={styles.photoPlaceholder}>
-                        Sua fotografia aqui
-                      </span>
-                    )}
-                  </div>
-
-                  {photo ? (
-                    photo.caption && (
-                      <p className={styles.photoCaption}>
-                        {photo.caption}
-                      </p>
-                    )
-                  ) : (
-                    <p className={styles.photoCaption}>
-                      Uma lembrança especial
-                    </p>
-                  )}
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        )}
+    {/* Folha tridimensional */}
+    {pageTurn && targetChapter && (
+      <TurningPage
+        currentChapter={chapter}
+        targetChapter={targetChapter}
+        direction={pageTurn.direction}
+        onComplete={finishPageTurn}
+      />
+    )}
+  </>
+)}
 
         {/* Capa do livro */}
         <motion.div
@@ -269,7 +384,7 @@ export default function IlLibroDeiRicordi({
                   type="button"
                   className={styles.navigationButton}
                   onClick={previousChapter}
-                  disabled={chapterIndex === 0}
+                  disabled={chapterIndex === 0 || pageTurn !== null}
                 >
                   <ChevronLeft size={18} />
                   Anterior
@@ -283,13 +398,14 @@ export default function IlLibroDeiRicordi({
                 </span>
 
                 <button
-                  type="button"
-                  className={styles.navigationButton}
-                  onClick={nextChapter}
-                  disabled={
-                    chapterIndex === totalChapters - 1
-                  }
-                >
+  type="button"
+  className={styles.navigationButton}
+  onClick={nextChapter}
+  disabled={
+    chapterIndex === totalChapters - 1 ||
+    pageTurn !== null
+  }
+>
                   Próximo
                   <ChevronRight size={18} />
                 </button>
