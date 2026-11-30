@@ -1,0 +1,366 @@
+.experience {
+  width: 100%;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  background: radial-gradient(
+    ellipse at center,
+    #35271e 0%,
+    var(--incanto-negro) 75%
+  );
+}
+
+.cover {
+  position: relative;
+  display: block;
+  width: min(100%, 420px);
+  aspect-ratio: 1086 / 1448;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  overflow: hidden;
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: transparent;
+  background-image: url("/images/templates/il-libro-dei-ricordi/capa.webp");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  color: var(--incanto-champanhe);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+}
+.coverContent {
+  position: absolute;
+  top: 25%;
+  left: 17%;
+  right: 12%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+  font-family: var(--incanto-font-marca);
+}
+
+.coverTitle {
+  font-size: clamp(1.6rem, 6vw, 2.5rem);
+  line-height: 1.15;
+  text-shadow: 1px 2px 4px #000;
+}
+
+.coverSubtitle {
+  font-size: clamp(0.8rem, 3vw, 1.1rem);
+  font-style: italic;
+}
+
+.coverDedication {
+  margin-top: 12px;
+  color: var(--incanto-marfim);
+  font-size: clamp(0.8rem, 3vw, 1rem);
+}
+
+.coverAuthor {
+  font-size: 0.8rem;
+  color: var(--incanto-marfim);
+}
+
+.seal {
+  position: absolute;
+  bottom: 14%;
+  left: 53%;
+  transform: translateX(-50%);
+  width: 19%;
+  aspect-ratio: 1312 / 1199;
+  background: url("/images/templates/il-libro-dei-ricordi/selo.webp")
+    center / contain no-repeat;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.5));
+}
+
+.instruction {
+  margin-top: 24px;
+  color: var(--incanto-champanhe);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+
+.opened {
+  text-align: center;
+}
+
+.closeButton {
+  margin-top: 24px;
+  padding: 10px 24px;
+  border: 1px solid var(--incanto-ouro);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--incanto-champanhe);
+}
+
+@media (max-width: 480px) {
+  .coverContent {
+    gap: 8px;
+  }
+
+  .coverDedication {
+    margin-top: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cover {
+    transition: none;
+  }
+}
+
+/* Cenário tridimensional do livro */
+
+.bookScene {
+  position: relative;
+  width: min(100%, 840px);
+  aspect-ratio: 1536 / 1024;
+  perspective: 2000px;
+  isolation: isolate;
+}
+
+/* Livro aberto */
+
+.openBook {
+  position: absolute;
+  inset: 0;
+  background: url("/images/templates/il-libro-dei-ricordi/livro-aberto.webp")
+    center / contain no-repeat;
+  filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.45));
+  pointer-events: none;
+}
+
+/* Camada móvel da capa */
+
+.coverLayer {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  transform-origin: left center;
+  backface-visibility: hidden;
+  z-index: 2;
+  transition: left 0.6s ease-in-out;
+}
+
+.coverLayer .cover {
+  width: 100%;
+  height: 100%;
+}
+
+/* Livro fechado e centralizado */
+
+.bookScene[data-state="closed"] .coverLayer {
+  left: 25%;
+}
+
+/* Bloqueio durante as transições */
+
+.bookScene:not([data-state="closed"]) .coverLayer {
+  pointer-events: none;
+}
+
+/* Responsividade */
+
+@media (max-width: 600px) {
+  .bookScene[data-state="closed"] {
+    width: min(100%, 420px);
+    aspect-ratio: 1086 / 1448;
+  }
+
+  .bookScene[data-state="closed"] .coverLayer {
+    left: 0;
+    width: 100%;
+  }
+
+  .bookScene:not([data-state="closed"]) {
+    width: 100%;
+  }
+}
+
+/* Acessibilidade */
+
+@media (prefers-reduced-motion: reduce) {
+  .coverLayer {
+    transition: none;
+  }
+}
+.cover:disabled {
+  cursor: default;
+}
+
+/* Conteúdo interno do livro */
+
+.chapterSpread {
+  position: absolute;
+  inset: 13% 9%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12%;
+  z-index: 1;
+  color: var(--incanto-sepia);
+  font-family: var(--incanto-font-marca);
+}
+
+.leftPage,
+.rightPage {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.chapterTitle {
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  line-height: 1.2;
+}
+
+.chapterSubtitle {
+  margin-top: 8px;
+  font-size: 1rem;
+  font-style: italic;
+}
+
+.ornamentalLine {
+  width: 65%;
+  height: 1px;
+  margin: 20px 0;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--incanto-ouro),
+    transparent
+  );
+}
+
+.chapterText {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-size: clamp(0.85rem, 1.8vw, 1.1rem);
+  line-height: 1.6;
+}
+
+.photoFrame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1536 / 1024;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: url("/images/templates/il-libro-dei-ricordi/moldura.webp")
+    center / contain no-repeat;
+}
+
+.photoPlaceholder {
+  font-size: clamp(0.7rem, 1.5vw, 1rem);
+  font-style: italic;
+  opacity: 0.75;
+}
+
+.photoCaption {
+  margin-top: 12px;
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+/* Navegação entre capítulos */
+
+.bookControls {
+  width: min(100%, 460px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.chapterNavigation {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.navigationButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border: 1px solid var(--incanto-ouro);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--incanto-champanhe);
+  font-size: 0.85rem;
+  transition: background-color 0.2s ease;
+}
+
+.navigationButton:hover:not(:disabled) {
+  background-color: rgba(185, 154, 97, 0.12);
+}
+
+.navigationButton:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.chapterCounter {
+  color: var(--incanto-champanhe);
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.chapterIndicators {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.indicator {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: rgba(185, 154, 97, 0.25);
+}
+
+.indicatorActive {
+  background-color: var(--incanto-ouro);
+}
+
+.bookControls .closeButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 0;
+}
+
+@media (max-width: 480px) {
+  .navigationButton {
+    padding: 9px 10px;
+    font-size: 0.75rem;
+  }
+
+  .chapterNavigation {
+    gap: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navigationButton {
+    transition: none;
+  }
+}
