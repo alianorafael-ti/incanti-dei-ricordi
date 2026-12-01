@@ -15,8 +15,17 @@ export interface RicordiChapter {
   id: string;
   title: string;
   subtitle?: string;
+  titlePlacement?: "text" | "photo";
   paragraphs: string[];
   photo?: RicordiPhoto;
+  hidePhoto?: boolean;
+
+  inscription?: {
+    title: string;
+    subtitle: string;
+    institution: string;
+    year: string;
+  };
 }
 
 export interface RicordiExperience {

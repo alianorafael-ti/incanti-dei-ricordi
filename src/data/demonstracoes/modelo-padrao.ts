@@ -2,6 +2,7 @@ import type { RicordiExperience } from "@/types/il-libro-dei-ricordi";
 
 export const modeloPadrao: RicordiExperience = {
   id: "il-libro-dei-ricordi-padrao",
+  music: "/audio/demonstracoes/modelo-padrao/simplicity.mp3",
 
   cover: {
     title: "Il Libro dei Ricordi",
@@ -63,5 +64,6 @@ export const modeloPadrao: RicordiExperience = {
       ],
     
     },
+    
   ],
 };

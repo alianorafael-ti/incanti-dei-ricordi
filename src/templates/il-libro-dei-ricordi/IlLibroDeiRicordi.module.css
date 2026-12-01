@@ -463,3 +463,68 @@
   left: 9.84%;
   right: 18%;
 }
+
+/* Folha de rosto personalizada */
+
+.rightPage:has(.inscription) {
+  container-type: inline-size;
+}
+
+.inscription {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3cqi;
+
+  text-align: center;
+  color: var(--incanto-sepia);
+  font-family: var(--incanto-font-marca);
+}
+
+/* Ornamento superior */
+
+.inscription::before {
+  content: "──── ⚜ ────";
+  font-size: 6cqi;
+  color: #98703c;
+  margin-bottom: 4cqi;
+}
+
+/* Identificação da turma */
+
+.inscriptionTitle {
+  font-size: 28cqi;
+  font-weight: 400;
+  line-height: 1;
+}
+
+/* Período escolar */
+
+.inscriptionSubtitle {
+  font-size: 7cqi;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+}
+
+/* Divisória ornamental */
+
+.inscription .ornamentalLine {
+  width: 70%;
+  margin: 4cqi 0;
+}
+
+/* Nome da instituição */
+
+.inscriptionInstitution {
+  font-size: 12cqi;
+  line-height: 1.2;
+}
+
+/* Ano letivo */
+
+.inscriptionYear {
+  font-size: 10cqi;
+  letter-spacing: 0.2em;
+}

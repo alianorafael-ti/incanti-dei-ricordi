@@ -99,16 +99,18 @@ export default function Home() {
   </p>
 
   <div className={styles.catalog}>
-    {experiences.map((experience) => (
-     <ExperienceCard
-  key={experience.id}
-  title={experience.title}
-  subtitle={experience.subtitle}
-  description={experience.description}
-  image={experience.image}
-  featured={experience.featured}
-/>
-    ))}
+   {experiences.map((experience) => (
+  <ExperienceCard
+    key={experience.id}
+    title={experience.title}
+    subtitle={experience.subtitle}
+    description={experience.description}
+    image={experience.image}
+    featured={experience.featured}
+    demoUrl={experience.demoUrl}
+    exampleUrl={experience.exampleUrl}
+  />
+))}
   </div>
 </section>
 

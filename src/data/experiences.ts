@@ -1,13 +1,15 @@
 export const experiences = [
-  {
-    id: "il-libro-dei-ricordi",
-    title: "Il Libro dei Ricordi",
-    subtitle: "O Livro das Lembranças",
-    description:
-      "Histórias contadas através das páginas de um livro, com fotografias, mensagens, música e narração.",
-    image: "/images/catalogo/il-libro-dei-ricordi.webp",
-    featured: false,
-  },
+ {
+  id: "il-libro-dei-ricordi",
+  title: "Il Libro dei Ricordi",
+  subtitle: "O Livro das Lembranças",
+  description:
+    "Histórias contadas através das páginas de um livro interativo, com fotografias, mensagens e música.",
+  image: "/images/catalogo/il-libro-dei-ricordi.webp",
+  demoUrl: "/demonstracoes/il-libro-dei-ricordi",
+  exampleUrl: "/cartoes/memorias-do-1c",
+  featured: false,
+},
   {
     id: "lettere-dal-cuore",
     title: "Lettere dal Cuore",

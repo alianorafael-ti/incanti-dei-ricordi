@@ -1,4 +1,6 @@
 import Image from "next/image";
+import Link from "next/link";
+import { BookOpen, ArrowRight, Heart } from "lucide-react";
 import styles from "./ExperienceCard.module.css";
 
 interface ExperienceCardProps {
@@ -7,6 +9,8 @@ interface ExperienceCardProps {
   description: string;
   image: string;
   featured?: boolean;
+  demoUrl?: string;
+  exampleUrl?: string;
 }
 
 export default function ExperienceCard({
@@ -15,6 +19,9 @@ export default function ExperienceCard({
   description,
   image,
   featured = false,
+demoUrl,
+exampleUrl,
+  
 }: ExperienceCardProps) {
   return (
     <article
@@ -55,6 +62,27 @@ export default function ExperienceCard({
         <p className={styles.description}>
           {description}
         </p>
+       {demoUrl && (
+  <Link
+    href={demoUrl}
+    className={styles.demoButton}
+  >
+    <BookOpen size={18} aria-hidden="true" />
+    Ver demonstração
+    <ArrowRight size={16} aria-hidden="true" />
+  </Link>
+)}
+
+{exampleUrl && (
+  <Link
+    href={exampleUrl}
+    className={styles.demoButton}
+  >
+    <Heart size={18} aria-hidden="true" />
+    Ver exemplo personalizado
+    <ArrowRight size={16} aria-hidden="true" />
+  </Link>
+)}
       </div>
     </article>
   );

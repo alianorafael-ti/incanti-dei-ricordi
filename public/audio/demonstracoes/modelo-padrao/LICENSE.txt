@@ -1,0 +1,30 @@
+INCANTO DEI RICORDI BY CLICK SIMPLES
+Documentação de recurso sonoro
+
+Título: Simplicity
+Compositor: Scott Buckley
+Ano: 2024
+
+Licença: Creative Commons Attribution 4.0 International
+(CC BY 4.0)
+
+https://creativecommons.org/licenses/by/4.0/
+
+Fonte original:
+https://www.scottbuckley.com.au/library/simplicity/
+
+Créditos:
+'Simplicity' by Scott Buckley - released under CC-BY 4.0.
+www.scottbuckley.com.au
+
+Data de obtenção: 30/11/2026
+
+Modificações realizadas:
+- Redução do bitrate de 320 kbps para 160 kbps.
+- Renomeação do arquivo para simplicity.mp3.
+
+Finalidade:
+Trilha sonora integrada ao cartão virtual interativo
+Il Libro dei Ricordi.
+
+A composição permanece de autoria de Scott Buckley.

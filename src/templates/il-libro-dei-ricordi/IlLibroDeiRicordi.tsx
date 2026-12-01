@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import Image from "next/image";
 import styles from "./IlLibroDeiRicordi.module.css";
 import {
@@ -11,6 +11,8 @@ import {
   ChevronLeft,
   ChevronRight,
   BookOpen,
+  Volume2,
+  VolumeX,
 } from "lucide-react";
 import type {
   RicordiExperience,
@@ -26,17 +28,21 @@ interface IlLibroDeiRicordiProps {
 function LeftPage({ chapter }: { chapter: RicordiChapter }) {
   return (
     <article className={styles.leftPage}>
-      <h2 className={styles.chapterTitle}>
-        {chapter.title}
-      </h2>
+     {(chapter.titlePlacement !== "photo" || !chapter.photo) && (
+  <>
+    <h2 className={styles.chapterTitle}>
+      {chapter.title}
+    </h2>
 
-      {chapter.subtitle && (
-        <h3 className={styles.chapterSubtitle}>
-          {chapter.subtitle}
-        </h3>
-      )}
+    {chapter.subtitle && (
+      <h3 className={styles.chapterSubtitle}>
+        {chapter.subtitle}
+      </h3>
+    )}
 
-      <div className={styles.ornamentalLine} />
+    <div className={styles.ornamentalLine} />
+  </>
+)}
 
       <div className={styles.chapterText}>
         {chapter.paragraphs.map((paragraph, index) => (
@@ -49,10 +55,56 @@ function LeftPage({ chapter }: { chapter: RicordiChapter }) {
 
 function RightPage({ chapter }: { chapter: RicordiChapter }) {
   const photo = chapter.photo;
-
+ if (chapter.inscription) {
   return (
     <div className={styles.rightPage}>
-      <div className={styles.photoFrame}>
+      <div className={styles.inscription}>
+
+        <span className={styles.inscriptionTitle}>
+          {chapter.inscription.title}
+        </span>
+
+        <span className={styles.inscriptionSubtitle}>
+          {chapter.inscription.subtitle}
+        </span>
+
+        <div className={styles.ornamentalLine} />
+
+        <span className={styles.inscriptionInstitution}>
+          {chapter.inscription.institution}
+        </span>
+
+        <span className={styles.inscriptionYear}>
+          {chapter.inscription.year}
+        </span>
+
+      </div>
+    </div>
+  );
+}
+
+if (chapter.hidePhoto) {
+  return <div className={styles.rightPage} />;
+}
+
+  return (
+  <div className={styles.rightPage}>
+
+    {chapter.titlePlacement === "photo" && photo && (
+      <>
+        <h2 className={styles.chapterTitle}>
+          {chapter.title}
+        </h2>
+
+        {chapter.subtitle && (
+          <h3 className={styles.chapterSubtitle}>
+            {chapter.subtitle}
+          </h3>
+        )}
+      </>
+    )}
+
+    <div className={styles.photoFrame}>
         {photo ? (
           <div className={styles.photoWindow}>
             <Image
@@ -162,6 +214,8 @@ export default function IlLibroDeiRicordi({
   useState<PageTurn | null>(null);
 
   const reduceMotion = useReducedMotion();
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
 
   const { cover } = experience;
   const totalChapters = experience.chapters.length;
@@ -213,24 +267,51 @@ function finishPageTurn() {
   setPageTurn(null);
 }
 
-  function openBook() {
-    if (bookState !== "closed") return;
+ function openBook() {
+  if (bookState !== "closed") return;
 
-    setChapterIndex(0);
-    setBookState(reduceMotion ? "open" : "opening");
-  }
+  setChapterIndex(0);
+  setBookState(reduceMotion ? "open" : "opening");
 
+  audioRef.current?.play().catch((error) => {
+    console.warn("Não foi possível reproduzir a música:", error);
+  });
+}
   function closeBook() {
-    if (bookState !== "open") return;
+  if (bookState !== "open") return;
 
-    setBookState(reduceMotion ? "closed" : "closing");
+  audioRef.current?.pause();
+
+  setBookState(reduceMotion ? "closed" : "closing");
+}
+function toggleMusic() {
+  const audio = audioRef.current;
+
+  if (!audio) return;
+
+  if (audio.paused) {
+    audio.play().catch((error) => {
+      console.warn("Erro ao reproduzir a música:", error);
+    });
+  } else {
+    audio.pause();
   }
-
+}
   return (
     <section
       className={styles.experience}
       aria-label={cover.title}
     >
+      {experience.music && (
+  <audio
+    ref={audioRef}
+    src={experience.music}
+    loop
+    preload="none"
+    onPlay={() => setIsPlaying(true)}
+    onPause={() => setIsPlaying(false)}
+  />
+)}
       <div
         className={styles.bookScene}
         data-state={bookState}
@@ -428,6 +509,21 @@ function finishPageTurn() {
               </div>
             </>
           )}
+          {experience.music && (
+  <button
+    type="button"
+    className={styles.closeButton}
+    onClick={toggleMusic}
+  >
+    {isPlaying ? (
+      <Volume2 size={16} />
+    ) : (
+      <VolumeX size={16} />
+    )}
+
+    {isPlaying ? "Desativar som" : "Ativar som"}
+  </button>
+)}
 
           <button
             type="button"
