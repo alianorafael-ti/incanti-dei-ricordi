@@ -528,3 +528,75 @@
   font-size: 10cqi;
   letter-spacing: 0.2em;
 }
+
+/* Responsividade do conteúdo interno do livro */
+
+@media (max-width: 600px) {
+  .chapterSpread {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: 0 12%;
+  }
+
+  .leftPage,
+  .rightPage {
+    min-height: 0;
+    container-type: inline-size;
+    justify-content: safe center;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: #B99A61 transparent;
+  }
+
+  .chapterTitle {
+    flex-shrink: 0;
+    font-size: clamp(13px, 12cqi, 20px);
+    line-height: 1.15;
+  }
+
+  .rightPage .chapterTitle {
+    font-size: clamp(11px, 10cqi, 18px);
+  }
+
+  .chapterSubtitle {
+    flex-shrink: 0;
+    margin-top: 3px;
+    font-size: clamp(10px, 8cqi, 14px);
+  }
+
+  .ornamentalLine {
+    flex-shrink: 0;
+    margin: 6px 0;
+  }
+
+  .chapterText {
+    flex-shrink: 0;
+    gap: 6px;
+    font-size: clamp(12px, 10cqi, 15px);
+    line-height: 1.35;
+  }
+
+  .chapterText p {
+    margin: 0;
+  }
+
+  .photoFrame {
+    flex-shrink: 0;
+  }
+
+  .photoCaption {
+    flex-shrink: 0;
+    margin-top: 4px;
+    font-size: clamp(10px, 8cqi, 13px);
+    line-height: 1.2;
+  }
+
+  .photoPlaceholder {
+    font-size: 10px;
+  }
+
+  .inscription {
+    flex-shrink: 0;
+  }
+}
