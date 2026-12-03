@@ -28,6 +28,7 @@
   isolation: isolate;
   perspective: 1500px;
   overflow: visible;
+clip-path: inset(-150% -10% 11.62% -10%);
 }
 
 .envelopeBase,
@@ -43,7 +44,7 @@
 }
 
 .envelopeBase {
-  z-index: 1;
+  z-index: 3;
 }
 
 .envelopeFront {
@@ -51,7 +52,7 @@
 }
 
 .envelopeFlap {
-  z-index: 3;
+  z-index: 4;
   transform-style: preserve-3d;
   backface-visibility: visible;
   will-change: transform;
@@ -68,7 +69,7 @@
 
 .waxSeal {
   position: absolute;
-  z-index: 4;
+  z-index: 5;
   left: 50%;
   top: 71.29%;
   width: 11.72%;
@@ -149,4 +150,26 @@
   text-align: center;
   line-height: 1.4;
   opacity: 0.85;
+}
+
+/* Papel de carta */
+.letterPaper {
+  position: absolute;
+  z-index: 2;
+  top: 13%;
+  left: 50%;
+  width: 55%;
+  translate: -50% 0;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform, opacity;
+}
+
+.letterPaper img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 2px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
 }

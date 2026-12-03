@@ -25,6 +25,7 @@ export default function LettereDalCuore({
 }: LettereDalCuoreProps) {
   const [sealRemoved, setSealRemoved] = useState(false);
   const [flapOpen, setFlapOpen] = useState(false);
+  const [letterExtracted, setLetterExtracted] = useState(false);
 
   const reducedMotion = useReducedMotion();
 
@@ -32,10 +33,10 @@ export default function LettereDalCuore({
     <main className={styles.scene}>
       <motion.div
         className={styles.envelopeContainer}
-       animate={{
-  y: sealRemoved ? 85 : 0,
-  scale: sealRemoved ? 0.85 : 1,
-}}
+        animate={{
+          y: sealRemoved ? 85 : 0,
+          scale: sealRemoved ? 0.85 : 1,
+        }}
         transition={{
           duration: reducedMotion ? 0 : 0.8,
           ease: "easeInOut",
@@ -73,6 +74,32 @@ export default function LettereDalCuore({
             priority
           />
 
+          {/* Papel da carta */}
+          <motion.div
+            className={styles.letterPaper}
+            initial={false}
+            animate={{
+             y: letterExtracted ? "-50%" : "0%",
+              opacity: letterExtracted ? 1 : 0,
+            }}
+            transition={{
+              y: {
+                duration: reducedMotion ? 0 : 1.6,
+                ease: "easeInOut",
+              },
+              opacity: {
+                duration: reducedMotion ? 0 : 0.3,
+              },
+            }}
+          >
+            <Image
+              src={`${ASSETS}/papel-carta.webp`}
+              alt="Papel de carta ornamentado"
+              width={1086}
+              height={1448}
+            />
+          </motion.div>
+
           {/* Bolso frontal */}
           <Image
             src={`${ASSETS}/envelope-frente.webp`}
@@ -93,9 +120,15 @@ export default function LettereDalCuore({
               duration: reducedMotion ? 0 : 1.2,
               ease: "easeInOut",
             }}
-            style={{
-              transformOrigin: "50% 11.23%",
+            onAnimationComplete={() => {
+              if (flapOpen) {
+                setLetterExtracted(true);
+              }
             }}
+            style={{
+  transformOrigin: "50% 11.23%",
+  zIndex: letterExtracted ? 1 : 4,
+}}
           >
             <Image
               src={`${ASSETS}/envelope-aba.webp`}
@@ -141,15 +174,26 @@ export default function LettereDalCuore({
           </AnimatePresence>
         </div>
 
-        {/* Destinatário */}
-       <p className={styles.recipient}>
-  Toque para abrir o envelope
-</p>
-        {/* Instruções */}
+        {/* Instrução principal */}
+        <motion.p
+          className={styles.recipient}
+          animate={{
+            opacity: sealRemoved ? 0 : 1,
+          }}
+          transition={{
+            duration: reducedMotion ? 0 : 0.5,
+          }}
+        >
+          Toque para abrir o envelope
+        </motion.p>
+
+        {/* Mensagem complementar */}
         <p className={styles.instruction}>
           {!sealRemoved
-            ? "Toque no lacre para abrir sua carta."
-            : "Abrindo sua carta..."}
+            ? "Uma carta especial para você."
+            : letterExtracted
+              ? `Uma mensagem para ${experience.letter.recipient}`
+              : "Abrindo sua carta..."}
         </p>
       </motion.div>
     </main>
