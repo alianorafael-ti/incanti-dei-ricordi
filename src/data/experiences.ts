@@ -11,14 +11,15 @@ export const experiences = [
   featured: false,
 },
   {
-    id: "lettere-dal-cuore",
-    title: "Lettere dal Cuore",
-    subtitle: "Cartas do Coração",
-    description:
-      "Uma correspondência interativa que revela sentimentos, palavras e lembranças especiais.",
-    image: "/images/catalogo/lettere-dal-cuore.webp",
-    featured: false,
-  },
+  id: "lettere-dal-cuore",
+  title: "Lettere dal Cuore",
+  subtitle: "Cartas do Coração",
+  description:
+    "Uma correspondência interativa que revela sentimentos, palavras e lembranças especiais.",
+  image: "/images/catalogo/lettere-dal-cuore.webp",
+  demoUrl: "/demonstracoes/lettere-dal-cuore",
+  featured: false,
+},
   {
     id: "una-vita-in-scena",
     title: "Una Vita in Scena",
