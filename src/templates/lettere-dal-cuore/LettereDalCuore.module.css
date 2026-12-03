@@ -1,0 +1,152 @@
+.scene {
+  min-height: 100svh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background-color: #161410;
+  background-image: url("/images/templates/lettere-dal-cuore/cenario.webp");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+}
+
+.envelopeContainer {
+  width: 100%;
+  max-width: 800px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.envelope {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1536 / 1024;
+  isolation: isolate;
+  perspective: 1500px;
+  overflow: visible;
+}
+
+.envelopeBase,
+.envelopeFront,
+.envelopeFlap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+.envelopeBase {
+  z-index: 1;
+}
+
+.envelopeFront {
+  z-index: 2;
+}
+
+.envelopeFlap {
+  z-index: 3;
+  transform-style: preserve-3d;
+  backface-visibility: visible;
+  will-change: transform;
+}
+
+.envelopeFlap img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+.waxSeal {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  top: 71.29%;
+  width: 11.72%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.waxSeal img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+.waxSeal:focus-visible {
+  outline: 2px solid #d7b981;
+  outline-offset: 5px;
+  border-radius: 50%;
+}
+
+.recipient {
+  margin: 8px 0 0;
+  color: #eee3cf;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: clamp(20px, 3vw, 30px);
+  text-align: center;
+}
+
+.instruction {
+  margin: 12px 0 0;
+  color: #d7b981;
+  font-size: 14px;
+  text-align: center;
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 600px) {
+  .scene {
+    padding: 16px;
+  }
+
+  .recipient {
+    font-size: 22px;
+  }
+
+  .instruction {
+    font-size: 12px;
+  }
+}
+
+.tagline {
+  margin: 0;
+  color: #d7b981;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(22px, 3.5vw, 38px);
+  text-align: center;
+  line-height: 1.4;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.taglineTranslation {
+  margin: 4px 0 0;
+  color: #eee3cf;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: clamp(12px, 1.6vw, 17px);
+  font-weight: 400;
+  text-align: center;
+  line-height: 1.4;
+  opacity: 0.85;
+}
