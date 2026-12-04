@@ -7,10 +7,11 @@ export const experiences = [
     "Histórias contadas através das páginas de um livro interativo, com fotografias, mensagens e música.",
   image: "/images/catalogo/il-libro-dei-ricordi.webp",
   demoUrl: "/demonstracoes/il-libro-dei-ricordi",
-  exampleUrl: "/cartoes/memorias-do-1c",
-  featured: false,
+ exampleUrl: "/cartoes/memorias-do-1c",
+ price: 39.90,
+ featured: false,
 },
-  {
+ {
   id: "lettere-dal-cuore",
   title: "Lettere dal Cuore",
   subtitle: "Cartas do Coração",
@@ -18,6 +19,8 @@ export const experiences = [
     "Uma correspondência interativa que revela sentimentos, palavras e lembranças especiais.",
   image: "/images/catalogo/lettere-dal-cuore.webp",
   demoUrl: "/demonstracoes/lettere-dal-cuore",
+  exampleUrl: "/cartoes/uma-amizade-abencoada",
+  price: 19.90,
   featured: false,
 },
   {

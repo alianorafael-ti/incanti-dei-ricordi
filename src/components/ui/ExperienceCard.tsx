@@ -11,6 +11,7 @@ interface ExperienceCardProps {
   featured?: boolean;
   demoUrl?: string;
   exampleUrl?: string;
+  price?: number;
 }
 
 export default function ExperienceCard({
@@ -18,10 +19,10 @@ export default function ExperienceCard({
   subtitle,
   description,
   image,
-  featured = false,
-demoUrl,
-exampleUrl,
-  
+   featured = false,
+  demoUrl,
+  exampleUrl,
+  price,
 }: ExperienceCardProps) {
   return (
     <article
@@ -62,6 +63,17 @@ exampleUrl,
         <p className={styles.description}>
           {description}
         </p>
+        {price !== undefined && (
+  <div className={styles.price}>
+    <span>A partir de</span>
+    <strong>
+      {price.toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL",
+      })}
+    </strong>
+  </div>
+)}
        {demoUrl && (
   <Link
     href={demoUrl}

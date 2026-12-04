@@ -151,6 +151,33 @@
 
 /* Botão de demonstração */
 
+/* Preço da experiência */
+
+.price {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+
+  margin-top: 20px;
+
+  font-family: var(--incanto-font-marca);
+}
+
+.price span {
+  font-size: 0.9rem;
+  color: var(--incanto-marfim);
+}
+
+.price strong {
+  font-size: clamp(1.8rem, 4vw, 2.2rem);
+  font-weight: 400;
+  color: var(--incanto-champanhe);
+
+  text-shadow: 0 0 16px
+    rgba(215, 185, 129, 0.15);
+}
+
 .demoButton {
   display: inline-flex;
   align-items: center;
