@@ -76,6 +76,10 @@
 
 .content {
   flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
   padding: 20px 24px 28px;
   text-align: center;
 
@@ -85,7 +89,6 @@
     transparent 75%
   );
 }
-
 .content h3 {
   font-family: var(--incanto-font-marca);
   font-size: clamp(1.5rem, 3vw, 2.2rem);
@@ -178,14 +181,28 @@
     rgba(215, 185, 129, 0.15);
 }
 
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  width: 100%;
+  max-width: 340px;
+
+  margin-top: auto;
+  padding-top: 24px;
+}
+
 .demoButton {
-  display: inline-flex;
+  display: grid;
+  grid-template-columns: 18px 1fr 16px;
   align-items: center;
-  justify-content: center;
   gap: 10px;
 
-  margin-top: 24px;
-  padding: 12px 24px;
+  width: 100%;
+  min-height: 48px;
+  box-sizing: border-box;
+  padding: 12px 16px;
 
   border: 1px solid var(--incanto-ouro);
   border-radius: 6px;
@@ -195,6 +212,7 @@
 
   font-family: var(--incanto-font-marca);
   font-size: 1rem;
+  text-align: center;
   text-decoration: none;
 
   transition:
@@ -210,6 +228,35 @@
 .demoButton:focus-visible {
   outline: 2px solid var(--incanto-champanhe);
   outline-offset: 4px;
+}
+
+/* Botão de personalização */
+
+.orderButton {
+  composes: demoButton;
+
+  background: linear-gradient(
+    135deg,
+    var(--incanto-ouro),
+    var(--incanto-champanhe)
+  );
+
+  color: var(--incanto-negro);
+  font-weight: 600;
+
+  box-shadow: 0 4px 16px
+    rgba(185, 154, 97, 0.2);
+
+  transition:
+    filter 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.orderButton:hover {
+  filter: brightness(1.12);
+
+  box-shadow: 0 6px 24px
+    rgba(185, 154, 97, 0.35);
 }
 
 /* Destaque natalino */
@@ -256,3 +303,5 @@
     transform: none;
   }
 }
+
+

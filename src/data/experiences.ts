@@ -9,6 +9,7 @@ export const experiences = [
   demoUrl: "/demonstracoes/il-libro-dei-ricordi",
  exampleUrl: "/cartoes/memorias-do-1c",
  price: 39.90,
+ orderUrl: "/personalizar/il-libro-dei-ricordi",
  featured: false,
 },
  {
@@ -21,6 +22,7 @@ export const experiences = [
   demoUrl: "/demonstracoes/lettere-dal-cuore",
   exampleUrl: "/cartoes/uma-amizade-abencoada",
   price: 19.90,
+  orderUrl: "/personalizar/lettere-dal-cuore",
   featured: false,
 },
   {

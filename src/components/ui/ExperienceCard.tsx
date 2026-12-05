@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { BookOpen, ArrowRight, Heart } from "lucide-react";
+import { BookOpen, ArrowRight, Heart, Sparkles } from "lucide-react";
 import styles from "./ExperienceCard.module.css";
 
 interface ExperienceCardProps {
@@ -12,6 +12,7 @@ interface ExperienceCardProps {
   demoUrl?: string;
   exampleUrl?: string;
   price?: number;
+  orderUrl?: string;
 }
 
 export default function ExperienceCard({
@@ -21,8 +22,9 @@ export default function ExperienceCard({
   image,
    featured = false,
   demoUrl,
-  exampleUrl,
+   exampleUrl,
   price,
+  orderUrl,
 }: ExperienceCardProps) {
   return (
     <article
@@ -74,26 +76,41 @@ export default function ExperienceCard({
     </strong>
   </div>
 )}
-       {demoUrl && (
-  <Link
-    href={demoUrl}
-    className={styles.demoButton}
-  >
-    <BookOpen size={18} aria-hidden="true" />
-    Ver demonstração
-    <ArrowRight size={16} aria-hidden="true" />
-  </Link>
-)}
+{(demoUrl || exampleUrl || orderUrl) && (
+  <div className={styles.actions}>
+    {demoUrl && (
+      <Link
+        href={demoUrl}
+        className={styles.demoButton}
+      >
+        <BookOpen size={18} aria-hidden="true" />
+        <span>Ver demonstração</span>
+        <ArrowRight size={16} aria-hidden="true" />
+      </Link>
+    )}
 
-{exampleUrl && (
+    {exampleUrl && (
   <Link
     href={exampleUrl}
     className={styles.demoButton}
   >
     <Heart size={18} aria-hidden="true" />
-    Ver exemplo personalizado
+    <span>Ver exemplo personalizado</span>
     <ArrowRight size={16} aria-hidden="true" />
   </Link>
+)}
+
+{orderUrl && (
+  <Link
+    href={orderUrl}
+    className={styles.orderButton}
+  >
+    <Sparkles size={18} aria-hidden="true" />
+    <span>Personalizar o meu</span>
+    <ArrowRight size={16} aria-hidden="true" />
+  </Link>
+)}
+  </div>
 )}
       </div>
     </article>

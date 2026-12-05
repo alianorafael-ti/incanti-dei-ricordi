@@ -1,0 +1,194 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+
+  width: 100%;
+  max-width: 760px;
+  margin: 32px auto;
+  padding: clamp(20px, 5vw, 40px);
+  box-sizing: border-box;
+
+  background: linear-gradient(
+    145deg,
+    #24180e,
+    #100d09
+  );
+
+  border: 1px solid var(--incanto-ouro);
+  border-radius: 12px;
+
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.3);
+}
+
+.form h2 {
+  font-family: var(--incanto-font-marca);
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 400;
+  color: var(--incanto-champanhe);
+  text-align: center;
+}
+
+.form p {
+  color: var(--incanto-marfim);
+  line-height: 1.6;
+  text-align: center;
+}
+
+.form fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  min-width: 0;
+  padding: 24px;
+
+  border: 1px solid rgba(185, 154, 97, 0.35);
+  border-radius: 8px;
+}
+
+.form legend {
+  padding: 0 12px;
+
+  font-family: var(--incanto-font-marca);
+  font-size: 1.4rem;
+  color: var(--incanto-champanhe);
+}
+
+.form label {
+  color: var(--incanto-marfim);
+  font-size: 0.95rem;
+}
+
+.form small {
+  color: var(--incanto-champanhe);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.form input,
+.form select,
+.form textarea {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  box-sizing: border-box;
+
+  padding: 12px 14px;
+  margin-bottom: 8px;
+
+  background: #161410;
+  color: var(--incanto-marfim);
+
+  border: 1px solid rgba(185, 154, 97, 0.4);
+  border-radius: 6px;
+
+  font-family: inherit;
+  font-size: 1rem;
+
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.form input:focus,
+.form select:focus,
+.form textarea:focus {
+  outline: none;
+  border-color: var(--incanto-ouro);
+
+  box-shadow: 0 0 12px
+    rgba(185, 154, 97, 0.15);
+}
+
+.form input::placeholder,
+.form textarea::placeholder {
+  color: rgba(238, 227, 207, 0.5);
+}
+
+.form textarea {
+  resize: vertical;
+  min-height: 120px;
+  line-height: 1.6;
+}
+
+.form select {
+  cursor: pointer;
+}
+
+.form select option {
+  background: #161410;
+  color: var(--incanto-marfim);
+}
+
+.form input[type="date"] {
+  color-scheme: dark;
+}
+
+.form button[type="submit"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  width: 100%;
+  min-height: 54px;
+  padding: 16px 20px;
+
+  background: linear-gradient(
+    135deg,
+    var(--incanto-ouro),
+    var(--incanto-champanhe)
+  );
+
+  color: var(--incanto-negro);
+
+  border: 1px solid var(--incanto-ouro);
+  border-radius: 6px;
+
+  font-family: var(--incanto-font-marca);
+  font-size: 1.1rem;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  box-shadow: 0 4px 16px
+    rgba(185, 154, 97, 0.2);
+
+  transition:
+    filter 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.form button[type="submit"]:hover {
+  filter: brightness(1.12);
+
+  box-shadow: 0 6px 24px
+    rgba(185, 154, 97, 0.35);
+}
+
+.form button[type="submit"]:focus-visible {
+  outline: 2px solid var(--incanto-champanhe);
+  outline-offset: 4px;
+}
+
+.form > small {
+  text-align: center;
+}
+
+/* Responsividade */
+
+@media (max-width: 640px) {
+  .form {
+    gap: 22px;
+    padding: 18px;
+  }
+
+  .form fieldset {
+    padding: 16px;
+  }
+
+  .form legend {
+    font-size: 1.2rem;
+  }
+}

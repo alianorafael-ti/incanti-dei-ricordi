@@ -110,6 +110,7 @@ export default function Home() {
     demoUrl={experience.demoUrl}
     exampleUrl={experience.exampleUrl}
     price={experience.price}
+    orderUrl={experience.orderUrl}
   />
 ))}
   </div>
